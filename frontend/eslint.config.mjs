@@ -64,7 +64,10 @@ export default [
             ecmaVersion: 5,
             sourceType: 'script',
             parserOptions: {
-                projectService: true,
+                projectService: {
+                    allowDefaultProject: ['.storybook/main.ts'],
+                },
+                tsconfigRootDir: __dirname,
             },
         },
 
@@ -159,6 +162,7 @@ export default [
             '@typescript-eslint/no-inferrable-types': 'error',
             '@typescript-eslint/adjacent-overload-signatures': 'off',
             '@typescript-eslint/explicit-function-return-type': 'error',
+            '@typescript-eslint/explicit-module-boundary-types': 'error',
             '@typescript-eslint/await-thenable': 'error',
             '@typescript-eslint/no-deprecated': 'error',
             '@typescript-eslint/no-unnecessary-type-arguments': 'error',
@@ -173,7 +177,7 @@ export default [
             '@typescript-eslint/prefer-enum-initializers': 'error',
             '@typescript-eslint/prefer-readonly': 'error',
             '@typescript-eslint/no-floating-promises': 'error',
-            '@typescript-eslint/return-await': 'error',
+            '@typescript-eslint/return-await': ['error', 'always'],
             '@typescript-eslint/require-await': 'error',
             '@typescript-eslint/prefer-nullish-coalescing': 'error',
             '@typescript-eslint/no-unnecessary-condition': 'error',
@@ -197,7 +201,7 @@ export default [
             '@typescript-eslint/use-unknown-in-catch-callback-variable': 'error',
             '@typescript-eslint/consistent-type-imports': 'error',
             '@typescript-eslint/no-import-type-side-effects': 'error',
-            '@typescript-eslint/consistent-type-definitions': 'error',
+            '@typescript-eslint/consistent-type-definitions': 'off',
             '@typescript-eslint/array-type': ['error', { default: 'array' }],
             '@typescript-eslint/no-shadow': 'error',
             '@typescript-eslint/method-signature-style': 'error',
@@ -251,6 +255,21 @@ export default [
                 {
                     selector: 'property',
                     format: ['camelCase', 'PascalCase'],
+                    leadingUnderscore: 'allow',
+                },
+                // Host event listeners, e.g. '(window:resize)'
+                {
+                    selector: 'objectLiteralProperty',
+                    modifiers: ['requiresQuotes'],
+                    filter: { regex: '^\\(.+\\)$', match: true },
+                    format: null,
+                },
+                // CSS class names, e.g. 'white-layout'
+                {
+                    selector: 'objectLiteralProperty',
+                    modifiers: ['requiresQuotes'],
+                    filter: { regex: '^[a-z0-9]+(-[a-z0-9]+)+$', match: true },
+                    format: null,
                 },
             ],
             '@typescript-eslint/no-unused-vars': 'off',
@@ -343,7 +362,16 @@ export default [
                 },
             ],
             '@stylistic/no-multiple-empty-lines': ['error', { max: 1, maxEOF: 1 }],
-            '@stylistic/lines-between-class-members': ['error', 'always', { exceptAfterSingleLine: true }],
+            '@stylistic/lines-between-class-members': [
+                'error',
+                {
+                    enforce: [
+                        { blankLine: 'always', prev: '*', next: 'method' },
+                        { blankLine: 'always', prev: 'method', next: '*' },
+                    ],
+                },
+                { exceptAfterSingleLine: true },
+            ],
             '@stylistic/padding-line-between-statements': [
                 'error',
                 { blankLine: 'always', prev: '*', next: 'return' },
@@ -402,6 +430,7 @@ export default [
             'import/no-cycle': 'error',
             'import/no-unresolved': 'error',
             'import/no-duplicates': 'error',
+            'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
             'import/first': 'error',
             'import/newline-after-import': 'error',
             'import/no-self-import': 'error',
@@ -450,7 +479,7 @@ export default [
                     order: ['TEMPLATE_REFERENCE', 'STRUCTURAL_DIRECTIVE', 'OUTPUT_BINDING', 'TWO_WAY_BINDING', 'INPUT_BINDING', 'ATTRIBUTE_BINDING'],
                 },
             ],
-            '@angular-eslint/template/prefer-ngsrc': 'error',
+            '@angular-eslint/template/prefer-ngsrc': 'off',
             '@angular-eslint/template/prefer-at-empty': 'error',
             '@angular-eslint/template/prefer-at-else': 'error',
             '@angular-eslint/template/prefer-built-in-pipes': 'error',
@@ -458,7 +487,7 @@ export default [
             '@angular-eslint/template/prefer-contextual-for-variables': 'error',
             '@angular-eslint/template/no-any': 'error',
             '@angular-eslint/template/no-duplicate-attributes': 'error',
-            '@angular-eslint/template/no-inline-styles': 'error',
+            '@angular-eslint/template/no-inline-styles': ['error', { allowBindToStyle: true }],
             '@angular-eslint/template/no-interpolation-in-attributes': 'error',
             '@angular-eslint/template/button-has-type': 'error',
             '@angular-eslint/template/require-switch-default': 'error',

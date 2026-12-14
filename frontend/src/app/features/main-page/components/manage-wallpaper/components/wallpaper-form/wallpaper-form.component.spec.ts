@@ -179,8 +179,8 @@ describe('WallpaperFormComponent', () => {
                 // Assert
                 const optionGroups = await categorySelect.getOptionGroups();
 
-                expect(await Promise.all(optionGroups.map(async (optionGroup) => optionGroup.getLabelText()))).toEqual(['Main categories', 'Length categories']);
-                expect(await Promise.all((await categorySelect.getOptions()).map(async (option) => option.getText()))).toEqual(['Loved game', 'Short']);
+                expect(await Promise.all(optionGroups.map(async (optionGroup) => await optionGroup.getLabelText()))).toEqual(['Main categories', 'Length categories']);
+                expect(await Promise.all((await categorySelect.getOptions()).map(async (option) => await option.getText()))).toEqual(['Loved game', 'Short']);
             });
 
             it('should save the category left out and keep the form disabled for a moment', async () => {

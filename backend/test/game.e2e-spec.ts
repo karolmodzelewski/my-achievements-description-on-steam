@@ -36,10 +36,10 @@ describe('game', () => {
 
     // Every case gets the categories once they're saved
     const unassignableCategoriesCases: [string, () => Promise<number[]>, string][] = [
-        ['a category which is not saved', () => Promise.resolve([999]), 'unknown category ids: 999'],
-        ['the 100% category', async () => [(await getOneHundredPercentCategory(dataSource)).id], `the 100% category can't be assigned`],
-        ['two length categories', () => Promise.resolve([shortCategory.id, longCategory.id]), '2 length categories'],
-        ['two difficulty categories', () => Promise.resolve([easyCategory.id, hardCategory.id]), '2 difficulty categories'],
+        ['a category which is not saved', (): Promise<number[]> => Promise.resolve([999]), 'unknown category ids: 999'],
+        ['the 100% category', async (): Promise<number[]> => [(await getOneHundredPercentCategory(dataSource)).id], `the 100% category can't be assigned`],
+        ['two length categories', (): Promise<number[]> => Promise.resolve([shortCategory.id, longCategory.id]), '2 length categories'],
+        ['two difficulty categories', (): Promise<number[]> => Promise.resolve([easyCategory.id, hardCategory.id]), '2 difficulty categories'],
     ];
 
     const invalidGameCases: [string, Partial<GameDto> & Record<string, unknown>, string][] = [

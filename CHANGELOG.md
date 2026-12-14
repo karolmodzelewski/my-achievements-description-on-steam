@@ -2,6 +2,10 @@
 
 Both frontend and backend changes and the final version of the application will be documented in this file.
 
+## 2.0.1 - 14.12.2026
+
+- Align the ESLint configs with the shared configuration and fix the code reported by the new rules
+
 ## 2.0.0 - 24.11.2026
 
 - Release MADOS 2.0.0 version

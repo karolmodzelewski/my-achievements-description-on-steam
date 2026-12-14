@@ -19,5 +19,5 @@ export const createE2eApplication = async (): Promise<INestApplication<App>> => 
 
     configureApp(app);
 
-    return app.init();
+    return await app.init();
 };
