@@ -90,7 +90,6 @@
                     <svg [attr.viewBox]="previewViewBox()" class="preview-spacer" aria-hidden="true"></svg>
 
                     @if (previewUrl(); as previewUrl) {
-                        <!-- eslint-disable-next-line @angular-eslint/template/prefer-ngsrc -- NgOptimizedImage doesn't support the blob URL of the fetched PNG -->
                         <img (load)="isPreviewLoaded.set(true)" [src]="previewUrl" [alt]="'manageWallpaper.previewAlt' | transloco: { text: wallpaper.text }" [class.loaded-image]="!isPreviewLoading()" class="preview-image" data-testId="wallpaperPreviewImage" />
                     }
 

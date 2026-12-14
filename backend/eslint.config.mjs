@@ -21,7 +21,7 @@ const compat = new FlatCompat({
 
 export default [
     {
-        ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/.nyc_output/**'],
+        ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**', '**/coverage-e2e/**'],
     },
     ...fixupConfigRules(compat.extends('plugin:import/typescript', 'plugin:import/errors', 'plugin:import/warnings', 'plugin:import/recommended', 'plugin:@typescript-eslint/recommended')).map(
         (config) => ({
@@ -69,7 +69,7 @@ export default [
         },
 
         rules: {
-            '@typescript-eslint/explicit-function-return-type': 'off',
+            '@typescript-eslint/explicit-function-return-type': 'error',
             '@typescript-eslint/explicit-module-boundary-types': 'error',
             '@typescript-eslint/no-inferrable-types': 'error',
             '@typescript-eslint/adjacent-overload-signatures': 'off',
@@ -87,7 +87,7 @@ export default [
             '@typescript-eslint/prefer-enum-initializers': 'error',
             '@typescript-eslint/prefer-readonly': 'error',
             '@typescript-eslint/no-floating-promises': 'error',
-            '@typescript-eslint/return-await': 'error',
+            '@typescript-eslint/return-await': ['error', 'always'],
             '@typescript-eslint/require-await': 'error',
             '@typescript-eslint/prefer-nullish-coalescing': 'error',
             '@typescript-eslint/no-unnecessary-condition': 'error',
@@ -111,7 +111,7 @@ export default [
             '@typescript-eslint/use-unknown-in-catch-callback-variable': 'error',
             '@typescript-eslint/consistent-type-imports': 'error',
             '@typescript-eslint/no-import-type-side-effects': 'error',
-            '@typescript-eslint/consistent-type-definitions': 'error',
+            '@typescript-eslint/consistent-type-definitions': 'off',
             '@typescript-eslint/array-type': ['error', { default: 'array' }],
             '@typescript-eslint/no-shadow': 'error',
             '@typescript-eslint/method-signature-style': 'error',
@@ -324,6 +324,7 @@ export default [
             'import/no-cycle': 'error',
             'import/no-unresolved': 'error',
             'import/no-duplicates': 'error',
+            'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
             'import/first': 'error',
             'import/newline-after-import': 'error',
             'import/no-self-import': 'error',

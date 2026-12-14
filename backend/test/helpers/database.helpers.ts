@@ -23,7 +23,7 @@ export const resetDatabase = async (dataSource: DataSource): Promise<void> => {
 export const findWallpaper = (dataSource: DataSource): Promise<Wallpaper> => dataSource.getRepository(Wallpaper).findOneOrFail({ where: {}, order: { id: 'ASC' } });
 
 export const updateWallpaper = async (dataSource: DataSource, overrides: Partial<Wallpaper>): Promise<Wallpaper> =>
-    dataSource.getRepository(Wallpaper).save(Object.assign(await findWallpaper(dataSource), overrides));
+    await dataSource.getRepository(Wallpaper).save(Object.assign(await findWallpaper(dataSource), overrides));
 
 export const getOneHundredPercentCategory = (dataSource: DataSource): Promise<Category> => dataSource.getRepository(Category).findOneByOrFail({ kind: CategoryKind.ONE_HUNDRED_PERCENT });
 

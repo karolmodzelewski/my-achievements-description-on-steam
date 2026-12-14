@@ -65,9 +65,9 @@ const deleteGamesMatching = async (request: APIRequestContext, shouldDelete: (ga
     }
 };
 
-export const deleteGames = async (request: APIRequestContext, names: string[]): Promise<void> => deleteGamesMatching(request, ({ name }) => names.includes(name));
+export const deleteGames = async (request: APIRequestContext, names: string[]): Promise<void> => await deleteGamesMatching(request, ({ name }) => names.includes(name));
 
-const deleteAllGames = async (request: APIRequestContext): Promise<void> => deleteGamesMatching(request, () => true);
+const deleteAllGames = async (request: APIRequestContext): Promise<void> => await deleteGamesMatching(request, () => true);
 
 export const saveWallpaperSettings = async (request: APIRequestContext, settings: WallpaperSettings): Promise<void> => {
     const response = await request.put('api/wallpaper/settings', { data: settings });

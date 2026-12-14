@@ -11,7 +11,7 @@ const getTestIdPredicate = <T extends ComponentHarness>(harnessType: ComponentHa
 // Material controls are driven through their harnesses, still found by the data-testId of their host element.
 // The document root loader also reaches overlays, e.g. options of an opened select
 export const getHarnessByTestId = async <T extends ComponentHarness>(fixture: ComponentFixture<unknown>, harnessType: ComponentHarnessConstructor<T>, testId: string): Promise<T> =>
-    TestbedHarnessEnvironment.documentRootLoader(fixture).getHarness(getTestIdPredicate(harnessType, testId));
+    await TestbedHarnessEnvironment.documentRootLoader(fixture).getHarness(getTestIdPredicate(harnessType, testId));
 
 export const getAllHarnessesByTestId = async <T extends ComponentHarness>(fixture: ComponentFixture<unknown>, harnessType: ComponentHarnessConstructor<T>, testId: string): Promise<T[]> =>
-    TestbedHarnessEnvironment.documentRootLoader(fixture).getAllHarnesses(getTestIdPredicate(harnessType, testId));
+    await TestbedHarnessEnvironment.documentRootLoader(fixture).getAllHarnesses(getTestIdPredicate(harnessType, testId));
