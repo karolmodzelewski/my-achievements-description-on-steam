@@ -58,7 +58,7 @@ test.describe('Description', () => {
 
         test('should copy the description without the information which is not copied', async ({ page }) => {
             const separator = '_______________________________';
-            const copiedText = await getCopiedText(page, async () => getCopyDescriptionButton(page).click());
+            const copiedText = await getCopiedText(page, async () => await getCopyDescriptionButton(page).click());
 
             await expect(getSnackbar(page, 'Description copied to clipboard')).toBeVisible();
             expect(copiedText).toBe(

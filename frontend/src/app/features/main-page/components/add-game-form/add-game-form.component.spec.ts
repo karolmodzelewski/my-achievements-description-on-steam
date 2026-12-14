@@ -61,7 +61,7 @@ describe('AddGameFormComponent', () => {
     const getMainCategoriesCheckedStates = async (): Promise<boolean[]> => {
         const checkboxes = await getAllHarnessesByTestId(fixture, MatCheckboxHarness, 'mainCategoryCheckbox');
 
-        return Promise.all(checkboxes.map(async (checkbox) => checkbox.isChecked()));
+        return await Promise.all(checkboxes.map(async (checkbox) => await checkbox.isChecked()));
     };
 
     const selectOption = async (testId: string, optionText: string): Promise<void> => {
@@ -70,9 +70,9 @@ describe('AddGameFormComponent', () => {
         await select.clickOptions({ text: optionText });
     };
 
-    const getSelectedOption = async (testId: string): Promise<string> => (await getHarnessByTestId(fixture, MatSelectHarness, testId)).getValueText();
+    const getSelectedOption = async (testId: string): Promise<string> => await (await getHarnessByTestId(fixture, MatSelectHarness, testId)).getValueText();
 
-    const isSelectDisabled = async (testId: string): Promise<boolean> => (await getHarnessByTestId(fixture, MatSelectHarness, testId)).isDisabled();
+    const isSelectDisabled = async (testId: string): Promise<boolean> => await (await getHarnessByTestId(fixture, MatSelectHarness, testId)).isDisabled();
 
     const checkCheckbox = async (testId: string, index = 0): Promise<void> => {
         const checkboxes = await getAllHarnessesByTestId(fixture, MatCheckboxHarness, testId);
@@ -80,7 +80,7 @@ describe('AddGameFormComponent', () => {
         await checkboxes[index].check();
     };
 
-    const isCheckboxChecked = async (testId: string): Promise<boolean> => (await getHarnessByTestId(fixture, MatCheckboxHarness, testId)).isChecked();
+    const isCheckboxChecked = async (testId: string): Promise<boolean> => await (await getHarnessByTestId(fixture, MatCheckboxHarness, testId)).isChecked();
 
     const startEditing = async (): Promise<void> => {
         editGameService.startEditing(editedGame);

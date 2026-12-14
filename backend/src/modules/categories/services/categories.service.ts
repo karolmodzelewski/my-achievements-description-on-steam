@@ -33,7 +33,7 @@ export class CategoriesService {
             const savedCategories = await manager.findBy(Category, { kind });
 
             if (kind === CategoryKind.ONE_HUNDRED_PERCENT) {
-                return this.saveOneHundredPercentCategory(manager, savedCategories, categoriesDto);
+                return await this.saveOneHundredPercentCategory(manager, savedCategories, categoriesDto);
             }
 
             this.throwIfCategoriesAreInvalid(kind, savedCategories, categoriesDto);

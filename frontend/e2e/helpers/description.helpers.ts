@@ -27,5 +27,5 @@ export const getCopiedText = async (page: Page, copy: () => Promise<void>): Prom
 
     await copy();
 
-    return copyListener.evaluate(async ({ copiedText }) => copiedText);
+    return await copyListener.evaluate(async ({ copiedText }) => await copiedText);
 };

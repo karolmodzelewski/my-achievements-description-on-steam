@@ -107,7 +107,7 @@ export class WallpaperService implements OnApplicationBootstrap, OnApplicationSh
             await (this.isGenerating() ? this.queue : this.scheduledUpdate);
         }
 
-        return this.getWallpaper();
+        return await this.getWallpaper();
     }
 
     public async saveSettings(wallpaperSettingsDto: WallpaperSettingsDto): Promise<void> {
@@ -181,7 +181,7 @@ export class WallpaperService implements OnApplicationBootstrap, OnApplicationSh
         this.clearAutoUpdate();
 
         this.scheduledUpdate ??= new Promise((resolve) => {
-            this.finishScheduledUpdate = () => resolve();
+            this.finishScheduledUpdate = (): void => resolve();
         });
 
         this.logger.debug(`Scheduled automatic wallpaper generation in ${WALLPAPER_AUTO_UPDATE_DELAY} ms`);
@@ -341,7 +341,7 @@ export class WallpaperService implements OnApplicationBootstrap, OnApplicationSh
 
         const newSettings = this.wallpaperRepository.create({ text: null, excludedCategoryId: null, isAutoGenerateEnabled: true, isDesktopUpdateEnabled: false });
 
-        return this.wallpaperRepository.save(newSettings);
+        return await this.wallpaperRepository.save(newSettings);
     }
 
     private async throwIfCategoryCantBeExcluded(categoryId: number | null): Promise<void> {

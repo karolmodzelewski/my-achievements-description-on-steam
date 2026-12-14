@@ -15,7 +15,7 @@ export const initializeDataSource = async (entities: ObjectType<ObjectLiteral>[]
     vi.spyOn(dataSource.driver, 'connect').mockResolvedValue();
     vi.spyOn(dataSource.driver, 'afterConnect').mockResolvedValue();
 
-    return dataSource.initialize();
+    return await dataSource.initialize();
 };
 
 export const provideRepository = <Entity extends ObjectLiteral>(entity: ObjectType<Entity>, manager: EntityManager): Provider => ({
@@ -27,7 +27,7 @@ export const spyOnTransaction = (manager: EntityManager): EntityManager => {
     vi.spyOn(manager, 'transaction').mockImplementation(async (...args: unknown[]) => {
         const runInTransaction = args.at(-1) as (transactionManager: EntityManager) => Promise<unknown>;
 
-        return runInTransaction(manager);
+        return await runInTransaction(manager);
     });
 
     return manager;

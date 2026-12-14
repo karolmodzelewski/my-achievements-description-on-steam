@@ -29,7 +29,7 @@ export const saveOneHundredPercentForm = async (page: Page): Promise<Response> =
 
     await getSaveOneHundredPercentButton(page).click();
 
-    return saveResponse;
+    return await saveResponse;
 };
 
 export const saveCategoriesForm = async (page: Page, kind: CategoryKind): Promise<Response> => {
@@ -37,7 +37,7 @@ export const saveCategoriesForm = async (page: Page, kind: CategoryKind): Promis
 
     await getSaveCategoriesButton(page, kind).click();
 
-    return saveResponse;
+    return await saveResponse;
 };
 
 export const getAddCategoryBelowButton = (page: Page, kind: CategoryKind, position: number): Locator =>
